@@ -30,7 +30,7 @@ In `My_First_Dashboard.pbix`, mixing customer attributes, geography, products, a
 In `Project_Clean_Model.pbix`, data is normalized into clean **Conformed Dimensions** (`dim_customer`, `dim_product`, `dim_geo`, `dim_order_flags`, `dim_campaign`, `dim_date`) feeding **6 Multi-Grain Fact Tables** (`fact_sales`, `fact_inventory`, `fact_campaign_spend`, `fact_promotion_coverage`, `fact_order_process`, `fact_sales_targets`) — forming a true **Galaxy / Constellation Schema** with isolated `_measures` and Row-Level Security (`security`).
 
 ### Stage 2 — Extending the Model in `Sattik_Datamodel_2.pbix`
-Once the guided `Project_Clean_Model.pbix` passed table-level validation (`Page 1` & `Page 2`), I extended the semantic model in **`Sattik_Datamodel_2.pbix`** for executive and supply-chain operations:
+Once the guided `Enterprise Supply Chain .pbix` passed table-level validation (`Page 1` & `Page 2`), I extended the semantic model in **`Enterprise Supply Chain.pbix`** for executive and supply-chain operations:
 1. **Added Operational Entities (`+2` Tables):**
    - **`Dim_status`:** Dedicated order-status dimension powering fulfillment state breakdowns (`Completed Orders`, `In transit Orders`, `Pending Orders`).
    - **`order_line_summary`:** Aggregated order-line bridge/summary table supporting grain-safe unit economics and revenue-per-order analysis.
