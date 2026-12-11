@@ -7,7 +7,7 @@
 
 ---
 
-## 🔍 Executive Model Comparison (`Sattik_Datamodel_2.pbix` vs. `Project_Clean_Model.pbix` vs. Starter)
+## 🔍 Executive Model Comparison (`Enterprise Supply Chain.pbix` vs. `Enterprise Supply Chain.pbix` vs. Starter)
 
 *(Note: Inspecting `Project_Clean_Model.pbix` and `project_datamodel.pbix` confirms they share identical content (`sha256[:16] = d263231883b6ceb6`) and serve as the 14-table clean modeling baseline.)*
 
