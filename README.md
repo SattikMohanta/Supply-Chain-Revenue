@@ -1,6 +1,12 @@
 # 🏗️ Enterprise Supply Chain & Sales Data Modeling in Power BI — Star & Galaxy Schema Evolution
 
-> **Guided Project Architecture Credit:** **Baraa Khatib Salkini** (*Data with Baraa*) 
+![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%26%20Star%20Schema-F2C811?style=for-the-badge&logoColor=black)
+![SQL](https://img.shields.io/badge/SQL-Queries%20%26%20Data%20Modeling-336791?style=for-the-badge)
+![Role](https://img.shields.io/badge/Role-Business%20Analyst-0A66C2?style=for-the-badge)
+![Dataset](https://img.shields.io/badge/Dataset-Sample%20Superstore%20(2014--2017)-1E293B?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-QA%20Verified%20%26%20Production%20Ready-10B981?style=for-the-badge)
+
+**Note  --> **Guided Project Architecture Credit:** **Baraa Khatib Salkini** (*Data with Baraa*) 
 
 ## 🔍 Executive Model Comparison (`Enterprise Supply Chain.pbix` vs. `Enterprise Supply Chain.pbix` vs. Starter)
 
