@@ -1,5 +1,5 @@
 # 🏗️ Enterprise Supply Chain & Sales Data Modeling
-## Meridian Commerce Co., 
+## Meridian Commerce Co.
 ### A mid-market omnichannel retail and supply-chain operator managing multi-brand distribution, fulfillment, and direct-to-consumer unit economics.
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%26%20Star%20Schema-F2C811?style=for-the-badge&logoColor=black)
