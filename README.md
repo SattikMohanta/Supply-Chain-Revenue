@@ -21,13 +21,13 @@
 
 ---
 
-## 🧱 Schema Buildup Walkthrough (From "Nightmare" Tables to Galaxy Star Schema)
+## 🧱 Schema Buildup Walkthrough (From "Nightmare" Tables to Star Schema)
 
 Following **Baraa Khatib Salkini's** end-to-end modeling framework (`youtu.be/pQSMbRA3O6g`), transforming raw multi-domain extracts into an analytics-ready semantic model followed five architectural stages:
 
 ### Stage 1 — Separating Facts from Conformed Dimensions (Replacing Flat Tables)
 In `My_First_Dashboard.pbix`, mixing customer attributes, geography, products, and transactions into just `customers` and `orders` leads to redundant storage and fragile visual aggregations (such as `Min(orders.order_id)` instead of true distinct counts).  
-In `Project_Clean_Model.pbix`, data is normalized into clean **Conformed Dimensions** (`dim_customer`, `dim_product`, `dim_geo`, `dim_order_flags`, `dim_campaign`, `dim_date`) feeding **6 Multi-Grain Fact Tables** (`fact_sales`, `fact_inventory`, `fact_campaign_spend`, `fact_promotion_coverage`, `fact_order_process`, `fact_sales_targets`) — forming a true **Galaxy / Constellation Schema** with isolated `_measures` and Row-Level Security (`security`).
+In `Project_Clean_Model.pbix`, data is normalized into clean **Conformed Dimensions** (`dim_customer`, `dim_product`, `dim_geo`, `dim_order_flags`, `dim_campaign`, `dim_date`) feeding **6 Multi-Grain Fact Tables** (`fact_sales`, `fact_inventory`, `fact_campaign_spend`, `fact_promotion_coverage`, `fact_order_process`, `fact_sales_targets`) — forming a true **star Schema** with isolated `_measures` and Row-Level Security (`security`).
 
 ### Stage 2 — Extending the Model in `Enterprise Supply Chain.pbix`
 Once the guided `Enterprise Supply Chain .pbix` passed table-level validation (`Page 1` & `Page 2`), I extended the semantic model in **`Enterprise Supply Chain.pbix`** for executive and supply-chain operations:
@@ -64,11 +64,11 @@ Executive Questions Answered by the Visualization & Data Model
 8. Does Avg order to Delivery hide extreme worst-case customer delays? → Answered by Cycle Time P90 (vs mean), cycle_time_var, and Cycle_time Ratio—exposing whether top-10% delayed shipments skew far above the mean.
 10. Which product categories fall below Target_order fulfillment SLA, and how do Avg. Order Value and Revenue_per_order(vs avg qty) translate into Effective GPM%? → Answered by the Category SLA KPI paired with unit-economics cards.
  ## 🏗️ Data Modeling Questions (Model View — Inspired by Baraa's End-to-End Architecture)
-11. How do you compare Fact_sales ($ Revenue) against Fact_sales_targets (TargetRevenue) and Fact_Inventory (Units) on one page without double-counting? → By connecting independent-grain Fact tables solely through Conformed Dimensions (Dim_date, Dim_products) in a Galaxy Schema, never fact-to-fact.
+11. How do you compare Fact_sales ($ Revenue) against Fact_sales_targets (TargetRevenue) and Fact_Inventory (Units) on one page without double-counting? → By connecting independent-grain Fact tables solely through Conformed Dimensions (Dim_date, Dim_products) in a star Schema, never fact-to-fact.
 12. Why replace Power BI's default Auto Date/Time variations with an explicit Dim_date table? → Eliminates hidden local date-table memory bloat (Sattik_Datamodel_2_Audited.pbix slices cleanly on Year, Quarter_Name, Month, month_name with nulls excluded across all 3 pages).
 13. Why hide degenerate fact columns like Fact_sales[Channel]? → Enforces a single source of truth via Dim_order_flags[Channel] so cross-filtering never breaks across visuals.
     
-## 4️⃣ Medium / Portfolio Case Study Storyboard: "From a 2-Table Dashboard to a 16-Table Galaxy Star Schema in Power BI"
+## 4️⃣ Medium / Portfolio Case Study Storyboard: "From a 2-Table Dashboard to a 16-Table star Star Schema in Power BI"
 Most early Power BI builds look clean on the surface while silently breaking under multi-page cross-filtering. Comparing my earliest dashboard (My_First_Dashboard.pbix: customers + orders, implicit Min(order_id) aggregations, auto date hierarchy) against Baraa Khatib Salkini's 14-table clean modeling blueprint (Project_Clean_Model.pbix) and my extended 16-table operational suite (Sattik_Datamodel_2_Audited.pbix) highlights why semantic model engineering precedes dashboard design.
 
 
@@ -76,7 +76,7 @@ Most early Power BI builds look clean on the surface while silently breaking und
 Integrate 6 distinct enterprise grains (line-item sales, monthly targets, warehouse inventory, order-processing timestamps, campaign spend, and promo coverage) into a single 1920×1080 executive decision suite answering Revenue, Supply Chain SLA, and Customer Retention questions simultaneously—without fan traps or DAX ambiguity.
 Action:
 ## Foundation:
-Built a 14-table Galaxy Schema separating 6 Conformed Dimensions from 6 Fact Tables, verified with tableEx cross-fact validation grids.
+Built a 14-table star Schema separating 6 Conformed Dimensions from 6 Fact Tables, verified with tableEx cross-fact validation grids.
 ## Production Extension:##
 Added Dim_status and order_line_summary, replaced auto date variations with explicit Dim_date slicers synced across all 3 pages, authored 43 explicit DAX measures inside _measures (including P90 cycle-time tail latency, 3M rolling averages, LTV, Churn %, and dynamic text titles), and unified the Sales Donut onto Dim_order_flags[Channel].
 
@@ -85,9 +85,9 @@ Delivered a cohesive, dark-themed (DataFlip Supply Chain Dark) 3-page analytical
 
 ## 🙏 Acknowledgments
 
-A sincere thank you to **Baraa Khatib Salkini** (*Data with Baraa*) for his clear, visual walkthrough of enterprise Power BI data modeling, breaking down fact-dimension grain, multi-fact Galaxy schemas, and model validation steps laid the architectural foundation that enabled extending the baseline model into a full 3-page supply chain and unit economics suite.
+A sincere thank you to **Baraa Khatib Salkini** (*Data with Baraa*) for his clear, visual walkthrough of enterprise Power BI data modeling, breaking down fact-dimension grain, multi-fact star schemas, and model validation steps laid the architectural foundation that enabled extending the baseline model into a full 3-page supply chain and unit economics suite.
 
 ---
 
 ### 🏷️ GitHub Topics
-`powerbi` `data-modeling` `star-schema` `galaxy-schema` `dax` `supply-chain-analytics` `business-intelligence` `data-with-baraa`
+`powerbi` `data-modeling` `star-schema` `star-schema` `dax` `supply-chain-analytics` `business-intelligence` `data-with-baraa`
