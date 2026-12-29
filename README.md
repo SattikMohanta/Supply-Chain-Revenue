@@ -12,8 +12,7 @@
 
 ## 🔍 Executive Model Comparison (`Enterprise Supply Chain.pbix` vs. `Enterprise Supply Chain.pbix` vs. Starter)
 
-| Engineering Dimension |  My Extended Model (`Enterprise Supply Chain.pbix`) |
-
+---
 | **Schema Pattern & Tables** | **2 Tables** (`customers`, `orders`) | **14 Tables** (`6` Dim + `6` Fact + `security` + `_measures`) | **16 Tables** (`6` Dim + `6` Fact + `Supp_security` + `_measures` + **`Dim_status`** + **`order_line_summary`**) |
 | **Date Intelligence** | Auto Date Hierarchy on `orders.order_date` | `dim_date` using built-in `Date.Variation.Date Hierarchy` | **Explicit `Dim_date` columns** (`Year`, `Quarter_Name`, `Month`, `month_name`) — avoids hidden Auto Date bloat |
 | **Measure Repository (`_measures`)** | None (implicit visual aggregations like `Sum(orders.sales)` and `Min(orders.order_id)`) | Validation baseline (`total_sales`, `total_orders`, `_measures` node `234×72`) | **40+ Production KPIs** across Finance, Fulfillment, P90 Cycle-Time & Unit Economics (`_measures` node `234×476.67`) |
