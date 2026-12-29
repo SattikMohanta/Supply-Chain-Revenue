@@ -1,4 +1,4 @@
-# 🏗️ Enterprise Supply Chain & Sales Data Modeling in Power BI — Star & Galaxy Schema Evolution
+# 🏗️ Enterprise Supply Chain & Sales Data Modeling
 ## Meridian Commerce Group, 
 ### A mid-market omnichannel retail and supply-chain operator managing multi-brand distribution, fulfillment, and direct-to-consumer unit economics.
 
