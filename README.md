@@ -12,14 +12,22 @@
 
 ## 🔍 Executive Model Comparison (`Enterprise Supply Chain.pbix` vs. `Enterprise Supply Chain.pbix` vs. Starter)
 
----
-| **Schema Pattern & Tables** | **2 Tables** (`customers`, `orders`) | **14 Tables** (`6` Dim + `6` Fact + `security` + `_measures`) | **16 Tables** (`6` Dim + `6` Fact + `Supp_security` + `_measures` + **`Dim_status`** + **`order_line_summary`**) |
-| **Date Intelligence** | Auto Date Hierarchy on `orders.order_date` | `dim_date` using built-in `Date.Variation.Date Hierarchy` | **Explicit `Dim_date` columns** (`Year`, `Quarter_Name`, `Month`, `month_name`) — avoids hidden Auto Date bloat |
-| **Measure Repository (`_measures`)** | None (implicit visual aggregations like `Sum(orders.sales)` and `Min(orders.order_id)`) | Validation baseline (`total_sales`, `total_orders`, `_measures` node `234×72`) | **40+ Production KPIs** across Finance, Fulfillment, P90 Cycle-Time & Unit Economics (`_measures` node `234×476.67`) |
-| **Multi-Fact Coverage** | Single order table only | Validates `fact_sales`, `fact_inventory`, `fact_sales_targets` against `dim_date` | Full reporting across Sales, Targets, Inventory, Order Process, Campaign Spend & Promotion Coverage |
-| **Report Layer & UX** | 1 basic page (`10` visuals, Page 2 blank) | 2 validation pages (`tableEx` cross-check grids + `2` `cardVisual`s) | **3 `1920×1080` Executive Pages** (`Sales`, `Orders`, `Customer & unit economics`) styled with **`DataFlip Supply Chain Dark`** (`#0F172A`) |
+### TL;DR
 
----
+**The Core Upgrade:** Evolved a 14-table clean Star/Galaxy blueprint (credit: Baraa Khatib Salkini / Data with Baraa) into a 16-table operational Power BI suite (Enterprise Supply Chain.pbix) across 3 executive pages (1920×1080: Sales, Orders, Customer & Unit Economics) with 43 explicit DAX measures inside _measures.
+
+**Architecture & Multi-Fact Integrity:** Separates 6 distinct fact grains (sales, targets, inventory, order timestamps, campaign spend, promo coverage) through conformed dimensions—no fact-to-fact joins, no fan traps, and zero double-counting. Added Dim_status (Completed / In transit / Pending) and order_line_summary (grain-safe unit economics), and replaced hidden Auto Date/Time hierarchies with explicit Dim_date slicers (Year, Quarter_Name, Month, month_name) synced across all pages.
+
+**Self-Audit & Model Hygiene:** Caught and fixed degenerate fact slicing by hiding Fact_sales[Channel] in favor of conformed Dim_order_flags[Channel], standardized naming/legacy column hygiene across the schema, and retained the clean validation model (Project_Clean_Model.pbix) alongside the extended .pbix for two-stage portfolio inspection.
+
+**Executive Decisions Enabled:**
+
+**CFO:** Wants margin-adjusted revenue (Profit_Per_Unit, COGS % of Revenue, Discount Rate % vs. Target_Margin)—not vanity quota attainment—to tighten discounting approvals and protect gross margin before quarter close.
+
+**Supply Chain Lead:** Wants stage-level cycle times (Order-to-Pay, Order-to-Ship, Ship-to-Delivery) plus P90 vs. Mean tail risk and Target_OTD—not a blended average—to isolate warehouse vs. carrier bottlenecks and cut SLA breaches within 30–60 days.
+
+**Growth & Retention:** Wants True Customer LTV split by Retention % vs. Churn % (New vs. Repeat cohorts) and Effective GPM% to shift acquisition spend away from leaking segments and lift repeat revenue over the next two quarters.
+
 
 ## 🧱 Schema Buildup Walkthrough (From "Nightmare" Tables to Star Schema)
 
@@ -91,3 +99,13 @@ A sincere thank you to **Baraa Khatib Salkini** (*Data with Baraa*) for his clea
 
 ### 🏷️ GitHub Topics
 `powerbi` `data-modeling` `star-schema` `star-schema` `dax` `supply-chain-analytics` `business-intelligence` `data-with-baraa`
+
+
+---
+| **Schema Pattern & Tables** | **2 Tables** (`customers`, `orders`) | **14 Tables** (`6` Dim + `6` Fact + `security` + `_measures`) | **16 Tables** (`6` Dim + `6` Fact + `Supp_security` + `_measures` + **`Dim_status`** + **`order_line_summary`**) |
+| **Date Intelligence** | Auto Date Hierarchy on `orders.order_date` | `dim_date` using built-in `Date.Variation.Date Hierarchy` | **Explicit `Dim_date` columns** (`Year`, `Quarter_Name`, `Month`, `month_name`) — avoids hidden Auto Date bloat |
+| **Measure Repository (`_measures`)** | None (implicit visual aggregations like `Sum(orders.sales)` and `Min(orders.order_id)`) | Validation baseline (`total_sales`, `total_orders`, `_measures` node `234×72`) | **40+ Production KPIs** across Finance, Fulfillment, P90 Cycle-Time & Unit Economics (`_measures` node `234×476.67`) |
+| **Multi-Fact Coverage** | Single order table only | Validates `fact_sales`, `fact_inventory`, `fact_sales_targets` against `dim_date` | Full reporting across Sales, Targets, Inventory, Order Process, Campaign Spend & Promotion Coverage |
+| **Report Layer & UX** | 1 basic page (`10` visuals, Page 2 blank) | 2 validation pages (`tableEx` cross-check grids + `2` `cardVisual`s) | **3 `1920×1080` Executive Pages** (`Sales`, `Orders`, `Customer & unit economics`) styled with **`DataFlip Supply Chain Dark`** (`#0F172A`) |
+
+---
