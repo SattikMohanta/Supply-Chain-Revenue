@@ -77,7 +77,7 @@ Integrate 6 distinct enterprise grains (line-item sales, monthly targets, wareho
 Action:
 ## Foundation:
 Built a 14-table star Schema separating 6 Conformed Dimensions from 6 Fact Tables, verified with tableEx cross-fact validation grids.
-## Production Extension:##
+## Production Extension:
 Added Dim_status and order_line_summary, replaced auto date variations with explicit Dim_date slicers synced across all 3 pages, authored 43 explicit DAX measures inside _measures (including P90 cycle-time tail latency, 3M rolling averages, LTV, Churn %, and dynamic text titles), and unified the Sales Donut onto Dim_order_flags[Channel].
 
 ## Result:
